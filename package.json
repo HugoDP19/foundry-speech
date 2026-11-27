@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "microsoft-cognitiveservices-speech-sdk": "^1.53.0"
+  },
+  "name": "foundry-speech",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module"
+}
