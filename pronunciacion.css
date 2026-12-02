@@ -1,0 +1,85 @@
+﻿:root { color-scheme: dark; font-family: "Segoe UI", sans-serif; color: #eeeae2; background: #191b1a; font-size: 16px; --acento: #d5ed95; --borde: #3b403b; --suave: #abb1a8 }
+* { box-sizing: border-box }
+body { margin: 0; min-height: 100vh }
+button, input, textarea, select { font: inherit }
+button, a, select { -webkit-tap-highlight-color: transparent }
+button { cursor: pointer; border: 1px solid transparent; border-radius: 4px; padding: 12px 20px; background: var(--acento); color: #20271a; font-weight: 650; transition: background .15s, border-color .15s }
+button:hover { background: #e2f6b1 }
+button:disabled { opacity: .5; cursor: wait }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px }
+.sidebar { display: flex; align-items: center; gap: 30px; padding: 0 4%; min-height: 86px; border-bottom: 1px solid var(--borde) }
+.marca { display: flex; gap: 13px; align-items: center; white-space: nowrap; text-decoration: none; color: #eeeae2; font-size: 23px; font-weight: 700; letter-spacing: -1px }
+.marca .ligero { font-weight: 350; color: var(--suave) }
+.simbolo { display: flex; align-items: center; gap: 3px; height: 28px }
+.simbolo i { width: 3px; height: 12px; background: var(--acento) }
+.simbolo i:nth-child(2), .simbolo i:nth-child(4) { height: 21px }
+.simbolo i:nth-child(3) { height: 28px }
+.sidebar > .etiqueta { display: none }
+.etiqueta { font-family: Consolas, monospace; font-size: 12px; letter-spacing: 1.5px; font-weight: 400; color: var(--suave) }
+nav { display: flex; gap: 4px; margin-left: auto; align-self: stretch }
+nav button { display: flex; align-items: center; gap: 10px; background: transparent; color: var(--suave); font-size: 14px; border-radius: 0; border-bottom: 2px solid transparent; padding: 15px }
+nav button span { font-family: Consolas, monospace; font-size: 11px; color: #8e978a }
+nav button:hover { background: #232722; color: #fff }
+nav button.activo { color: var(--acento); border-bottom-color: var(--acento) }
+nav button.activo span { color: var(--acento) }
+footer { font-family: Consolas, monospace; font-size: 12px; color: var(--suave); border-left: 1px solid var(--borde); padding-left: 24px; white-space: nowrap }
+main { max-width: 1120px; padding: 26px 40px 20px; margin: auto }
+header { display: flex; justify-content: space-between; align-items: center; color: var(--suave); font-family: Consolas, monospace; font-size: 11px; letter-spacing: 1px }
+.badge { letter-spacing: 0 }
+.encabezado { display: flex; justify-content: space-between; align-items: center; gap: 30px; margin: 35px 0 30px }
+h1 { font-size: clamp(42px, 5.4vw, 72px); line-height: 1.1; letter-spacing: -3px; font-weight: 500; margin: 12px 0 }
+h1 em { font-family: Georgia, serif; font-weight: 400; color: var(--acento) }
+.encabezado p:last-child { color: var(--suave); font-size: 16px; margin: 16px 0 0 }
+.onda { display: flex; align-items: center; justify-content: center; gap: 8px; width: 270px; height: 125px; border-top: 1px solid var(--borde); border-bottom: 1px solid var(--borde); flex-shrink: 0 }
+.onda i { width: 3px; height: 14px; background: #80916b }
+.onda i:nth-child(3n) { height: 40px }
+.onda i:nth-child(4n) { height: 67px; background: var(--acento) }
+.onda i:nth-child(5n) { height: 94px; background: var(--acento) }
+.onda i:nth-child(7n) { height: 55px }
+.chat { border: 1px solid var(--borde); border-radius: 8px; overflow: hidden; background: #222622 }
+.chat-titulo { display: flex; align-items: center; justify-content: space-between; padding: 20px 28px; border-bottom: 1px solid var(--borde); background: #272b26 }
+.chat-titulo strong { font-size: 18px; font-weight: 550 }
+.chat-titulo p { font-size: 14px; color: var(--suave); margin: 6px 0 0 }
+.icono { font-size: 32px; color: var(--acento); padding-left: 20px }
+.mensajes { padding: 30px 28px; min-height: 215px; max-height: 410px; overflow: auto; display: flex; flex-direction: column; gap: 24px; scrollbar-color: #626b5b transparent }
+.mensaje { display: flex; gap: 16px; max-width: 90%; align-items: flex-start }
+.mensaje p { margin: 9px 0 0; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere }
+.mensaje > div { padding: 3px 0; min-width: 0 }
+.mensaje.usuario { align-self: flex-end; max-width: 85% }
+.mensaje.usuario > div { background: #343d2d; padding: 15px 20px; border-radius: 5px 5px 0 5px }
+.mensaje.error > div { border-left: 2px solid #e39c8b; padding-left: 16px; color: #f1b3a5 }
+.avatar { color: var(--acento); border: 1px solid #62704e; width: 35px; height: 35px; display: grid; place-items: center; flex-shrink: 0; font: italic 25px Georgia, serif; border-radius: 50% }
+.autor { font-family: Consolas, monospace; font-size: 11px; letter-spacing: 1px; color: var(--suave) }
+audio { width: 100%; display: block; margin-top: 12px; min-width: 210px }
+.descarga { display: inline-block; color: var(--acento); font-size: 14px; text-underline-offset: 5px; margin-top: 15px }
+form { margin: 0 20px 20px; border: 1px solid #4b5446; border-radius: 5px; padding: 18px 20px 8px; background: #1b1f1b }
+form:focus-within { border-color: #819468 }
+textarea, input:not([type=file]), select { width: 100%; border: 1px solid #50594b; border-radius: 3px; padding: 11px; color: #eeeae2; background: #232822 }
+textarea { resize: vertical; min-height: 76px; border: none; padding: 4px 0; line-height: 1.6; background: transparent }
+textarea:focus-visible { outline: none }
+textarea::placeholder { color: #a0a69b }
+.acciones { display: flex; justify-content: space-between; gap: 16px; align-items: center; margin-top: 8px; padding-top: 13px; border-top: 1px solid #343d31 }
+.acciones > div { display: flex; gap: 8px }
+#ayuda, #nombre-archivo { font-size: 12px; color: var(--suave) }
+#ayuda { font-family: Consolas, monospace }
+.secundario { background: transparent; border: 1px solid #758066; color: var(--acento) }
+.secundario:hover { background: #313c29 }
+#estado { color: var(--suave); font-size: 14px; margin: 8px 0 0; min-height: 18px }
+.opciones { display: flex; gap: 16px; flex-wrap: wrap; align-items: end; margin-bottom: 18px }
+.opciones label { font-size: 14px; display: grid; gap: 8px }
+.archivo input { max-width: 235px; font-size: 12px }
+.archivo input::file-selector-button { border: 1px solid #50594b; border-radius: 3px; background: #30382b; color: #eeeae2; padding: 12px; cursor: pointer; margin-right: 8px }
+.pie { display: flex; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--suave); line-height: 1.6; margin-top: 18px }
+.pie > span { font-family: Consolas, monospace; font-size: 11px }
+.aviso { border-left: 2px solid #d0b17b; color: #dfc699; padding: 10px 14px; font-size: 14px; margin: 0 0 22px; background: #2d2a21 }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+[hidden] { display: none !important }
+@media (max-width: 1100px) { .sidebar { gap: 20px; flex-wrap: wrap; padding: 22px 30px 0 } .sidebar footer { margin-left: auto; order: 1 } nav { order: 2; width: 100%; margin-left: 0 } nav button { flex: 1; justify-content: center } main { padding-top: 22px } }
+@media (max-width: 700px) { .sidebar { padding: 20px 18px 0; gap: 16px } .marca { font-size: 21px } nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 } nav button { justify-content: space-between; padding: 13px 9px } main { padding: 20px 16px } header { font-size: 10px; gap: 15px } .encabezado { margin: 30px 0 24px } h1 { letter-spacing: -2px } .onda { display: none } .chat-titulo, .mensajes { padding: 20px } .mensajes { min-height: 200px } form { margin: 0 10px 10px; padding: 15px 14px 8px } .acciones { flex-wrap: wrap } .acciones > div { width: 100% } .acciones button { flex: 1 } .mensaje { max-width: 100% } .pie { flex-direction: column; gap: 3px } .opciones label { width: 100% } .archivo input { max-width: 100% } }
+.grabacion-panel { border: 1px solid #62704e; border-radius: 4px; padding: 14px 16px; margin-bottom: 16px; background: #232b20 }
+.grabacion-cabecera { display: flex; justify-content: space-between; color: var(--acento); font-size: 14px }
+#grabacion-tiempo { font-family: Consolas, monospace; font-variant-numeric: tabular-nums }
+#grabacion-onda { display: block; width: 100%; height: 64px; margin-top: 8px }
+#grabacion-nivel { font-size: 14px; margin: 5px 0 }
+#grabacion-microfono { font-size: 12px; color: var(--suave); margin: 8px 0 0; overflow-wrap: anywhere }
+#grabacion-preview { width: 100%; min-width: 0; margin: 0 0 16px }

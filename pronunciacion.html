@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foundry Speech · Asistente de voz</title>
+  <link rel="stylesheet" href="/pronunciacion.css">
+  <script src="/interfaz.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="marca" href="/" aria-label="Foundry Speech, inicio"><span class="simbolo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span>foundry<span class="ligero"> / speech</span></span></a>
+    <p class="etiqueta">ESTUDIO DE VOZ</p>
+    <nav aria-label="Herramientas de voz">
+      <button class="activo" data-modo="generar" aria-pressed="true">Texto a voz <span>WAV</span></button>
+      <button data-modo="leer" aria-pressed="false">Audio a texto <span>STT</span></button>
+      <button data-modo="deteccion" aria-pressed="false">Voz bilingüe <span>ES / EN</span></button>
+      <button data-modo="pronunciacion" aria-pressed="false">Pronunciación <span>en-US</span></button>
+    </nav>
+    <footer>ES / EN</footer>
+  </aside>
+
+  <main>
+    <header><span>FOUNDRY SPEECH</span><span class="badge">Texto, audio y pronunciación</span></header>
+    <section class="encabezado">
+      <div><p class="etiqueta">UN ESPACIO PARA EXPERIMENTAR</p>
+      <h1>Prueba tu <em>voz.</em></h1>
+      <p>Escribe, escucha y vuelve a intentarlo.</p></div>
+      <div class="onda" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </section>
+    <p id="configuracion" class="aviso" hidden>Falta configurar el endpoint o la clave de Azure Speech en el servidor.</p>
+
+    <section class="chat" aria-label="Conversación">
+      <div class="chat-titulo"><div><strong id="titulo">Texto a voz</strong><p id="descripcion">Escribe un mensaje y descarga su audio en WAV.</p></div><span class="icono" aria-hidden="true">◎</span></div>
+      <div id="mensajes" class="mensajes" role="log" aria-live="polite" aria-relevant="additions">
+        <article class="mensaje asistente"><span class="avatar" aria-hidden="true">f.</span><div><span class="autor">FOUNDRY SPEECH</span><p id="bienvenida">¿Cómo suena lo que tienes en mente?<br>Escribe abajo. Camila pone la voz.</p></div></article>
+      </div>
+
+      <form id="formulario">
+        <div id="opciones-audio" class="opciones" hidden>
+          <label id="campo-idioma">Idioma de tu voz
+            <select id="idioma"><option value="en-US">English (United States)</option><option value="es-PE">Español (Perú)</option><option value="es-ES">Español (España)</option></select>
+          </label>
+          <label id="campo-fruta" hidden>Qué quieres practicar
+            <select id="fruta">
+              <option value="apple">Apple · Manzana</option>
+              <option value="banana">Banana · Plátano</option>
+              <option value="strawberry">Strawberry · Fresa</option>
+              <option value="pineapple">Pineapple · Piña</option>
+              <option value="watermelon">Watermelon · Sandía</option>
+              <option value="cherry">Cherry · Cereza</option>
+              <option value="orange">Orange · Naranja</option>
+              <option value="grape">Grape · Uva</option>
+              <option value="personalizada">Mi propia palabra o frase</option>
+            </select>
+          </label>
+          <label id="campo-palabra" hidden>Palabra o frase en inglés (puedes editarla)
+            <input id="palabra" value="apple" maxlength="200" placeholder="Por ejemplo: apple">
+          </label>
+          <label class="archivo">Seleccionar WAV<input id="archivo" type="file" accept=".wav,audio/wav"></label>
+          <span id="nombre-archivo">Ningún archivo seleccionado</span>
+        </div>
+        <div id="grabacion-panel" class="grabacion-panel" hidden>
+          <div class="grabacion-cabecera"><strong>Grabando</strong><span id="grabacion-tiempo">00:00</span></div>
+          <canvas id="grabacion-onda" width="600" height="64" aria-label="Nivel de sonido del micrófono"></canvas>
+          <p id="grabacion-nivel" role="status">Esperando sonido…</p>
+          <p id="grabacion-microfono"></p>
+        </div>
+        <audio id="grabacion-preview" controls hidden aria-label="Escuchar tu grabación"></audio>
+        <label id="campo-texto" for="texto" class="sr-only">Texto para generar voz</label>
+        <textarea id="texto" rows="3" maxlength="5000" placeholder="Escribe lo que quieres escuchar…"></textarea>
+        <div class="acciones"><span id="ayuda">Camila · Español (Perú) · WAV</span><div><button type="button" id="grabar" class="secundario" hidden>Grabar voz</button><button type="submit" id="enviar">Generar WAV</button></div></div>
+        <p id="estado" role="status"></p>
+      </form>
+    </section>
+    <p class="pie">Hecho para escuchar. <span>Máximo 10 MB por archivo · Grabaciones de hasta 60 s</span></p>
+  </main>
+</body>
+</html>
