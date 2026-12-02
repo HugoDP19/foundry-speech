@@ -16,18 +16,21 @@ if (!MIC_DEVICE) {
 }
 
 //Configuración
-const speechConfig = sdk.SpeechConfig.fromEndpoint(
+const speechConfig = sdk.SpeechTranslationConfig.fromEndpoint(
   new URL(SPEECH_ENDPOINT), SPEECH_KEY
 )
 
 speechConfig.speechRecognitionLanguage = SPEECH_LANGUAGE || "es-ES"
+const idiomaEspanol = speechConfig.speechRecognitionLanguage.startsWith("es")
+speechConfig.addTargetLanguage(idiomaEspanol ? "en" : "es")
+let detenido = false
 
 // Formato requerido por Azure: WAV PCM 16 Khz, 16 bits, sonido mono
 const pushStream = sdk.AudioInputStream.createPushStream(
   sdk.AudioStreamFormat.getWaveFormatPCM(16000, 16, 1)
 )
 const audioConfig = sdk.AudioConfig.fromStreamInput(pushStream);
-const recognizer = new sdk.SpeechRecognizer(speechConfig, audioConfig)
+const recognizer = new sdk.TranslationRecognizer(speechConfig, audioConfig)
 
 // Detección de audio...
 const ffmpeg = spawn(
@@ -45,13 +48,13 @@ const ffmpeg = spawn(
 )
 
 //Error en la 'tubería' canal de comunicación
-ffmpeg.on("error", () => {
+ffmpeg.on("error", (error) => {
   if (error.code === 'ENOENT'){
     console.error('No se encontró FFmpeg, proceda a istalarlo con winget install...')
   }else{
     console.error('Error al iniciar FFmpeg, verifique versiones:', error.message)
   }
-  process.exit(1)
+  detener(1)
 })
 
 //Error en el procesamiento
@@ -61,11 +64,18 @@ ffmpeg.stderr.on("data", (error) => {
 
 //Proceso se ejecuta correctamente
 ffmpeg.stdout.on("data", (data) => {
-  pushStream.write(data)
+  if (!detenido) pushStream.write(data)
+})
+
+ffmpeg.on("close", (codigo) => {
+  if (!detenido) {
+    console.error(`FFmpeg terminó con código ${codigo}. Verifique MIC_DEVICE.`)
+    detener(1)
+  }
 })
 
 //Continuamos con "recognizer"
-function detener(){
+function detener(codigo = 0){
   if(detenido) return
   detenido = true
 
@@ -75,7 +85,7 @@ function detener(){
 
   recognizer.stopContinuousRecognitionAsync(() => {
     recognizer.close()
-    process.exit(0)
+    process.exit(codigo)
   }, () => {
     recognizer.close()
     process.exit(1)
@@ -95,9 +105,10 @@ recognizer.recognizing = (_sender, e) => {
 
 //Identificado
 recognizer.recognized = (_sender, e) => {
-  if (e.result.reason === sdk.ResultReason.RecognizedSpeech){
+  if (e.result.reason === sdk.ResultReason.TranslatedSpeech){
     limpiarLinea()
-    console.log(e.result.text)
+    console.log(`ESPAÑOL: ${idiomaEspanol ? e.result.text : e.result.translations.get("es")}`)
+    console.log(`INGLÉS: ${idiomaEspanol ? e.result.translations.get("en") : e.result.text}`)
   }
 }
 
@@ -106,7 +117,7 @@ recognizer.canceled = (_sender, e) => {
   if (e.reason === sdk.CancellationReason.Error){
     console.error(`Error: ${e.errorDetails}`)
   }
-  detener()
+  detener(e.reason === sdk.CancellationReason.Error ? 1 : 0)
 }
 
 //Streaming
@@ -120,4 +131,4 @@ recognizer.startContinuousRecognitionAsync( () => {
 })
 
 //Iniciar la detección del sonido
-process.on("SIGINT", detener)
+process.on("SIGINT", () => detener())

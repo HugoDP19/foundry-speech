@@ -9,7 +9,10 @@
   "main": "index.js",
   "devDependencies": {},
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node servidor.js",
+    "deteccion": "node deteccion.js",
+    "pronunciacion": "node pronunciacion.js",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",

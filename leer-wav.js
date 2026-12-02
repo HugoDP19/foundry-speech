@@ -15,6 +15,7 @@ function finalizar (){
   recognizer.stopContinuousRecognitionAsync(() => {
     console.log("Transcripción completa")
     console.log(fragmentos.join("") || "No se reconoció la voz")
+    recognizer.close()
   }, (err) => {
     console.error(err)
     recognizer.close()
@@ -22,7 +23,7 @@ function finalizar (){
 }
 
 // Lectura de .env
-const { SPEECH_ENDPOINT, SPEECH_KEY, SPEECH_LENGUAGE } = process.env
+const { SPEECH_ENDPOINT, SPEECH_KEY, SPEECH_LANGUAGE } = process.env
 
 if (!SPEECH_ENDPOINT || !SPEECH_KEY) {
     console.error("Faltan definir parámetros de Foundry AI")
@@ -42,7 +43,7 @@ const SpeechConfig = sdk.SpeechConfig.fromEndpoint(
   new URL(SPEECH_ENDPOINT), SPEECH_KEY
 )
 
-SpeechConfig.speechRecognitionLanguage = SPEECH_LENGUAGE || "es-ES"
+SpeechConfig.speechRecognitionLanguage = SPEECH_LANGUAGE || "es-ES"
 
 const audioConfig = sdk.AudioConfig.fromWavFileInput(fs.readFileSync(archivo))
 const recognizer = new sdk.SpeechRecognizer(SpeechConfig, audioConfig)
@@ -55,8 +56,8 @@ recognizer.recognized = (_sender, e) => {
 }
 
 recognizer.canceled = (_sender, e) => {
-  if (e.result.reason === sdk.CancellationReason.Error){
-    console.err("Error:", e.errorCode, e.errorDetails)
+  if (e.reason === sdk.CancellationReason.Error){
+    console.error("Error:", e.errorCode, e.errorDetails)
   }
   finalizar()
 }
